@@ -41,13 +41,23 @@ body:not([data-page="home"]) .race-legend-details {
   --decision-color: var(--muted);
   border-color: var(--decision-color) !important;
 }
-.modes button[data-decision="buy"] { --decision-color: var(--good); }
-.modes button[data-decision="caution"] { --decision-color: var(--caution); }
-.modes button[data-decision="skip"] { --decision-color: var(--warn); }
+.modes button[data-decision="buy"] {
+  --decision-color: #81eab1;
+  --decision-background: #175239;
+}
+.modes button[data-decision="caution"] {
+  --decision-color: #ffd384;
+  --decision-background: #604414;
+}
+.modes button[data-decision="skip"] {
+  --decision-color: #ffb79a;
+  --decision-background: #713621;
+}
 .modes button[data-decision="buy"],
 .modes button[data-decision="caution"],
 .modes button[data-decision="skip"] {
-  background: color-mix(in srgb, var(--decision-color) 12%, var(--panel2)) !important;
+  background: var(--decision-background) !important;
+  color: #fff !important;
 }
 .modes button[data-decision].active {
   outline: 2px solid var(--accent);
