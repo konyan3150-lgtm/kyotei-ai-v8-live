@@ -95,6 +95,26 @@
     const bets=document.getElementById('baseBets');if(!bets)return null;
     box=document.createElement('div');box.id='baseRecommendationBox';box.className='recommendation-box';bets.insertAdjacentElement('beforebegin',box);return box
   }
+  function updateModeButtons(selector, recommendations) {
+    for (const button of document.querySelectorAll(selector + ' button[data-mode]')) {
+      const decision = recommendations?.[button.dataset.mode]?.level;
+      const level = Object.hasOwn(LEVELS, decision) ? decision : 'none';
+      let badge = button.querySelector('.mode-decision');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'mode-decision';
+        button.append(badge);
+      }
+      button.dataset.decision = level;
+      badge.textContent = LEVELS[level];
+    }
+  }
+
+  function clearModeDecisions() {
+    updateModeButtons('.value-modes');
+    updateModeButtons('.base-modes');
+  }
+
   function boxHtml(title,recs,currentMode,stats){
     let current=recs[currentMode]||recs.hit;
     const score=Number(current?.score),hasScore=current?.level!=='none'&&current?.score!=null&&Number.isFinite(score)&&score>0;
@@ -114,11 +134,29 @@
     const baseBox=ensureBaseBox();if(!baseBox)return;
     let baseRecs=allBaseAssessments(r,rows),savedBase=storedBaseAssessments();
     if(cancelled)baseRecs=cancelledRecs();else if(!isOpen){if(savedBase)baseRecs=savedBase;else baseRecs=Object.fromEntries(MODES.map(m=>[m,{level:'none',score:0,reasons:['締切前の判定記録がありません']}]))}
-    baseBox.innerHTML=boxHtml('V8 購入判断',baseRecs,basePredictionMode,recommendedStats(basePredictionMode,true))
+    baseBox.innerHTML=boxHtml('V8 購入判断',baseRecs,basePredictionMode,recommendedStats(basePredictionMode,true));
+    updateModeButtons('.value-modes', recs);
+    updateModeButtons('.base-modes', baseRecs);
   }
 
   const baseSave=savePredictionSnapshot;
   savePredictionSnapshot=function(r,rows){const result=baseSave(r,rows);if(openForSaving(r)&&models.length===3&&rows?.length===6)saveAssessments(r,rows,allAssessments(r,rows),allBaseAssessments(r,rows));return result};
-  const baseRace=race;
-  race=function(r){baseRace(r);try{renderRecommendation(r,predictionRowsForRace(r))}catch(e){const box=ensureBox();if(box)box.textContent='購入判断を計算できません'} };
+  clearModeDecisions();
+  const clearDisplay = clearRaceDisplay;
+  clearRaceDisplay = function() {
+    clearModeDecisions();
+    return clearDisplay();
+  };
+
+  const baseRace = race;
+  race = function(r) {
+    baseRace(r);
+    try {
+      renderRecommendation(r, predictionRowsForRace(r));
+    } catch (e) {
+      clearModeDecisions();
+      const box = ensureBox();
+      if (box) box.textContent = '購入判断を計算できません';
+    }
+  };
 })();
