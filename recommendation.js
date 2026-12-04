@@ -1,7 +1,6 @@
 (function(){
   const PREFIX='kyotei_v8_dev_result_';
   const MODES=['hit','balance','return'];
-  const LABELS={hit:'的中重視',balance:'バランス',return:'回収重視'};
   const LEVELS={buy:'購入推奨',caution:'注意',skip:'見送り',none:'判定なし'};
   const pct=v=>(Number(v||0)*100).toFixed(1)+'%';
 
@@ -121,9 +120,8 @@
     const reasons=current?.reasons?.length?current.reasons:
       current?.level==='none'?['締切前の判定記録がありません']:
       ['締切前の購入判断は保存済みです。判定指数の詳細は保存されていません'];
-    const chips=MODES.map(m=>`<div class="recommend-chip ${m===currentMode?'active':''} ${recs[m]?.level||'none'}"><span>${LABELS[m]}</span><b>${LEVELS[recs[m]?.level]||'判定なし'}</b></div>`).join('');
     const statText=!stats?'全期間の推奨成績は、結果・成績欄を開くと取得します。':stats.races?`購入推奨のみ：${stats.races}R・的中率 ${stats.hitRate.toFixed(1)}%・回収率 ${stats.roi.toFixed(1)}%`:'購入推奨の確定実績は、これから蓄積されます';
-    return `<div class="recommend-title"><span>${title}</span><strong class="${current.level}">${LEVELS[current.level]||'判定なし'}</strong></div><div class="recommend-chips">${chips}</div><div class="recommend-score">判定指数 <b>${hasScore?Math.round(score):'--'}</b>${hasScore?'/100':''}</div><ul>${reasons.map(x=>`<li>${String(x)}</li>`).join('')}</ul><div class="recommend-stats">${statText}</div>`
+    return `<div class="recommend-title"><span>${title}</span></div><div class="recommend-score">判定指数 <b>${hasScore?Math.round(score):'--'}</b>${hasScore?'/100':''}</div><ul>${reasons.map(x=>`<li>${String(x)}</li>`).join('')}</ul><div class="recommend-stats">${statText}</div>`
   }
   function renderRecommendation(r,rows){
     const box=ensureBox();if(!box)return;
