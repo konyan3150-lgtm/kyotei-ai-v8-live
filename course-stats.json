@@ -1,7 +1,7 @@
 {
   "schema": "kyotei-course-stats",
   "date": "20261216",
-  "generatedAt": "2026-12-15T15:44:32.409Z",
+  "generatedAt": "2026-12-16T09:32:02.672Z",
   "targetCount": 631,
   "coverage": [
     {
@@ -74841,7 +74841,7 @@
           "win3": 0.0
         }
       },
-      "fetchedAt": "2026-11-16T01:09:06.450Z",
+      "fetchedAt": "2026-12-16T09:32:02.671Z",
       "name": "近藤 来希"
     },
     "5397": {
@@ -79109,8 +79109,8 @@
     }
   },
   "update": {
-    "requested": 384,
-    "succeeded": 384,
+    "requested": 1,
+    "succeeded": 1,
     "failed": 0,
     "availableForToday": 631
   }
